@@ -289,4 +289,927 @@
               <select id="lp-imax" class="mono-num w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
                 <option value="20">20.0 mA (Standard)</option>
                 <option value="21.5">21.5 mA (Over-range)</option>
-                <option value="22.5" selected>22.5 mA (NAMUR High Fault)</opti
+                <option value="22.5" selected>22.5 mA (NAMUR High Fault)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-4">
+          <div id="lp-status-card" class="rounded-2xl border p-5 shadow-sm transition-colors bg-emerald-500/10 border-emerald-500/30">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Loop Health Check</span>
+              <span id="lp-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500 text-white">PASS</span>
+            </div>
+            <div id="lp-summary" class="mt-2 text-sm text-slate-700 dark:text-slate-200">
+              Transmitter has sufficient voltage headroom at max fault current.
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Max Allowed Loop Resistance</div>
+              <div id="lp-rmax" class="mono-num text-2xl font-bold text-cyan-600 dark:text-cyan-400 mt-1">600.0 Ω</div>
+            </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Actual Total Resistance</div>
+              <div id="lp-rtotal" class="mono-num text-2xl font-bold mt-1">268.0 Ω</div>
+            </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Voltage at Transmitter</div>
+              <div id="lp-vtx" class="mono-num text-2xl font-bold mt-1">17.97 V</div>
+            </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+              <div class="text-xs text-slate-500 dark:text-slate-400">HART Communication</div>
+              <div id="lp-hart" class="text-lg font-bold mt-1 text-emerald-600 dark:text-emerald-400">Supported (≥ 250 Ω)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RTD & THERMOCOUPLE -->
+    <section id="panel-temp" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- RTD Calculator -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-semibold flex items-center gap-2">
+              <i data-lucide="thermometer" class="w-4 h-4 text-rose-500"></i>
+              RTD Calculator (IEC 60751)
+            </h2>
+            <select id="rtd-type" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-medium">
+              <option value="100">Pt100 (α = 0.00385)</option>
+              <option value="1000">Pt1000 (α = 0.00385)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Temperature (°C)</label>
+              <input id="rtd-c" type="number" step="0.1" value="100" class="mono-num w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2.5 text-base font-semibold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Resistance (Ω)</label>
+              <input id="rtd-ohm" type="number" step="0.01" value="138.51" class="mono-num w-full rounded-xl border border-cyan-500/40 bg-cyan-50/40 dark:bg-cyan-950/20 px-3 py-2.5 text-base font-bold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-950 p-3 border border-slate-200/70 dark:border-slate-800">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Temperature (°F)</div>
+              <div id="rtd-f" class="mono-num text-base font-bold mt-0.5">212.00 °F</div>
+            </div>
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-950 p-3 border border-slate-200/70 dark:border-slate-800">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Sensitivity (approx.)</div>
+              <div id="rtd-sens" class="mono-num text-base font-bold mt-0.5">0.385 Ω/°C</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">
+            Uses exact Callendar–Van Dusen coefficients (A = 3.9083×10⁻³, B = -5.775×10⁻⁷, C = -4.183×10⁻¹² below 0 °C).
+          </p>
+        </div>
+
+        <!-- Thermocouple Calculator -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-semibold flex items-center gap-2">
+              <i data-lucide="flame" class="w-4 h-4 text-orange-500"></i>
+              Thermocouple (mV ↔ °C)
+            </h2>
+            <select id="tc-type" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-medium">
+              <option value="K">Type K (Chromel-Alumel)</option>
+              <option value="J">Type J (Iron-Constantan)</option>
+              <option value="T">Type T (Copper-Constantan)</option>
+              <option value="E">Type E (Chromel-Constantan)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Process Temp (°C)</label>
+              <input id="tc-c" type="number" step="1" value="250" class="mono-num w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Ambient / CJC (°C)</label>
+              <input id="tc-cjc" type="number" step="0.5" value="25" class="mono-num w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Measured mV</label>
+              <input id="tc-mv" type="number" step="0.01" value="9.14" class="mono-num w-full rounded-xl border border-cyan-500/40 bg-cyan-50/40 dark:bg-cyan-950/20 px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-950 p-3 border border-slate-200/70 dark:border-slate-800">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">0 °C Reference EMF</div>
+              <div id="tc-ref-mv" class="mono-num text-base font-bold mt-0.5">10.15 mV</div>
+            </div>
+            <div class="rounded-xl bg-slate-50 dark:bg-slate-950 p-3 border border-slate-200/70 dark:border-slate-800">
+              <div class="text-[11px] text-slate-500 dark:text-slate-400">Color Code (IEC)</div>
+              <div id="tc-color" class="text-sm font-semibold mt-0.5">Green (+) / White (-)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DP LEVEL CALCULATOR -->
+    <section id="panel-level" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-semibold flex items-center gap-2">
+              <i data-lucide="waves" class="w-4 h-4 text-blue-500"></i>
+              DP Transmitter Level (LRV / URV)
+            </h2>
+            <select id="lvl-leg" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs font-medium">
+              <option value="dry">Dry Leg / Open Tank</option>
+              <option value="wet">Wet Leg (Closed Tank)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Process Fluid SG</label>
+              <input id="lvl-sgp" type="number" step="0.01" value="1.00" class="mono-num w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Wet Leg Fluid SG</label>
+              <input id="lvl-sgw" type="number" step="0.01" value="1.00" class="mono-num w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm disabled:opacity-40" disabled />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Min Level Height H<sub>min</sub> (mm)</label>
+              <input id="lvl-hmin" type="number" step="10" value="0" class="mono-num w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Span Height ΔH (mm)</label>
+              <input id="lvl-span" type="number" step="10" value="2500" class="mono-num w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Wet Leg Height H<sub>w</sub> (mm)</label>
+              <input id="lvl-hw" type="number" step="10" value="3000" class="mono-num w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm disabled:opacity-40" disabled />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Output Pressure Unit</label>
+              <select id="lvl-unit" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm">
+                <option value="mmH2O">mmH₂O</option>
+                <option value="mbar">mbar</option>
+                <option value="kPa">kPa</option>
+                <option value="inH2O">inH₂O</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+              <div class="text-xs text-slate-500 dark:text-slate-400">LRV (4 mA)</div>
+              <div id="lvl-lrv" class="mono-num text-xl font-bold text-cyan-600 dark:text-cyan-400 mt-1">0.00 mmH₂O</div>
+            </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+              <div class="text-xs text-slate-500 dark:text-slate-400">URV (20 mA)</div>
+              <div id="lvl-urv" class="mono-num text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">2500.00 mmH₂O</div>
+            </div>
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Calibrated Span</div>
+              <div id="lvl-dp-span" class="mono-num text-xl font-bold mt-1">2500.00 mmH₂O</div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+            <h3 class="text-sm font-semibold mb-2">Transmitter Calibration Note</h3>
+            <p id="lvl-note" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              For a dry-leg / open-tank setup, LRV = H_min × SG_p and URV = (H_min + ΔH) × SG_p. Connect the High-Pressure (HP) port to the bottom tap.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: UNIT CONVERTER -->
+    <section id="panel-units" class="tab-panel hidden space-y-6">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm max-w-3xl">
+        <h2 class="text-base font-semibold flex items-center gap-2 mb-4">
+          <i data-lucide="arrow-left-right" class="w-4 h-4 text-indigo-500"></i>
+          Engineering Unit Converter
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+          <div>
+            <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Category</label>
+            <select id="uc-cat" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm">
+              <option value="pressure">Pressure</option>
+              <option value="temp">Temperature</option>
+              <option value="flow">Volumetric Flow</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">From Unit</label>
+            <select id="uc-from" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Input Value</label>
+            <input id="uc-val" type="number" step="any" value="1" class="mono-num w-full rounded-xl border border-cyan-500/40 bg-cyan-50/40 dark:bg-cyan-950/20 px-3 py-2 text-sm font-bold" />
+          </div>
+        </div>
+
+        <div id="uc-results" class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-200 dark:border-slate-800"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: WIRING & REFERENCE GUIDE -->
+    <section id="panel-guide" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <h2 class="text-base font-semibold mb-3">2-Wire Loop-Powered Transmitter Wiring</h2>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950 p-4 border border-slate-200 dark:border-slate-800 flex justify-center">
+            <svg viewBox="0 0 460 150" class="w-full max-w-md h-auto text-slate-700 dark:text-slate-200">
+              <rect x="20" y="45" width="90" height="60" rx="8" fill="none" stroke="#06b6d4" stroke-width="2"/>
+              <text x="65" y="72" text-anchor="middle" font-size="12" fill="currentColor" font-weight="600">24 VDC</text>
+              <text x="65" y="88" text-anchor="middle" font-size="10" fill="#94a3b8">Power Supply</text>
+
+              <rect x="185" y="45" width="90" height="60" rx="8" fill="none" stroke="#10b981" stroke-width="2"/>
+              <text x="230" y="72" text-anchor="middle" font-size="12" fill="currentColor" font-weight="600">Transmitter</text>
+              <text x="230" y="88" text-anchor="middle" font-size="10" fill="#94a3b8">2-Wire (4-20mA)</text>
+
+              <rect x="350" y="45" width="90" height="60" rx="8" fill="none" stroke="#f59e0b" stroke-width="2"/>
+              <text x="395" y="72" text-anchor="middle" font-size="12" fill="currentColor" font-weight="600">PLC / AI</text>
+              <text x="395" y="88" text-anchor="middle" font-size="10" fill="#94a3b8">250 Ω Load</text>
+
+              <path d="M110 60 L185 60" stroke="#ef4444" stroke-width="2"/>
+              <text x="147" y="53" text-anchor="middle" font-size="10" fill="#ef4444">+24V</text>
+
+              <path d="M275 60 L350 60" stroke="#06b6d4" stroke-width="2"/>
+              <text x="312" y="53" text-anchor="middle" font-size="10" fill="#06b6d4">Signal (+)</text>
+
+              <path d="M395 105 L395 128 L65 128 L65 105" fill="none" stroke="#64748b" stroke-width="2"/>
+              <text x="230" y="122" text-anchor="middle" font-size="10" fill="#94a3b8">0V / Return (-)</text>
+            </svg>
+          </div>
+          <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+            <li>• <strong>Series Connection:</strong> Current flows identically through every element in the loop.</li>
+            <li>• <strong>HART Rule:</strong> Always ensure at least <strong>250 Ω</strong> total resistance between power supply and transmitter for HART communicator lock.</li>
+            <li>• <strong>Multimeter Check:</strong> Never measure mA in parallel across terminals; break the loop and insert the meter in series (or use a clamp-on mA meter).</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <h2 class="text-base font-semibold mb-3">NAMUR NE43 Standard Signal Levels</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                  <th class="py-2 pr-3">Current Range</th>
+                  <th class="py-2 px-3">Condition</th>
+                  <th class="py-2 pl-3">Action / Meaning</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                <tr>
+                  <td class="py-2.5 pr-3 mono-num text-rose-500 font-semibold">≤ 3.6 mA</td>
+                  <td class="py-2.5 px-3">Low Fault</td>
+                  <td class="py-2.5 pl-3 text-slate-600 dark:text-slate-300">Sensor break / transmitter fail-low</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 mono-num text-amber-500 font-semibold">3.8 – 4.0 mA</td>
+                  <td class="py-2.5 px-3">Under-range</td>
+                  <td class="py-2.5 pl-3 text-slate-600 dark:text-slate-300">Process slightly below LRV</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 mono-num text-emerald-500 font-semibold">4.0 – 20.0 mA</td>
+                  <td class="py-2.5 px-3">Normal</td>
+                  <td class="py-2.5 pl-3 text-slate-600 dark:text-slate-300">Valid 0% to 100% measurement</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 mono-num text-amber-500 font-semibold">20.0 – 20.5 mA</td>
+                  <td class="py-2.5 px-3">Over-range</td>
+                  <td class="py-2.5 pl-3 text-slate-600 dark:text-slate-300">Process slightly above URV</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 mono-num text-rose-500 font-semibold">≥ 21.0 mA</td>
+                  <td class="py-2.5 px-3">High Fault</td>
+                  <td class="py-2.5 pl-3 text-slate-600 dark:text-slate-300">Short circuit / fail-high alarm</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-6 border-t border-slate-200 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div>4to20Calc Pro — Instrumentation &amp; Control Engineering Suite</div>
+    <div>Built for fast field &amp; control-room calculations</div>
+  </footer>
+
+  <script>
+    // ---------- UTILITIES ----------
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Copied to clipboard'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // ---------- THEME ----------
+    (function initTheme() {
+      let saved = 'dark';
+      try { saved = localStorage.getItem('4to20_theme') || 'dark'; } catch (e) {}
+      if (saved === 'light') document.documentElement.classList.remove('dark');
+      else document.documentElement.classList.add('dark');
+    })();
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('4to20_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      if (window.scalingChart) updateScalingChart();
+    });
+
+    // ---------- TABS ----------
+    let currentTab = 'scaling';
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        currentTab = target;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('active', 'bg-cyan-600', 'text-white', 'shadow-sm');
+          b.classList.add('text-slate-600', 'dark:text-slate-300');
+        });
+        btn.classList.add('active', 'bg-cyan-600', 'text-white', 'shadow-sm');
+        btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('panel-' + target).classList.remove('hidden');
+        if (target === 'scaling' && window.scalingChart) {
+          window.scalingChart.resize();
+        }
+      });
+    });
+
+    // ---------- TAB 1: 4-20 mA SCALING ----------
+    let scalingMode = 'linear'; // 'linear' | 'sqrt'
+
+    function getSignalBounds() {
+      const val = document.getElementById('sc-sig-range').value;
+      if (val === '0-20') return { min: 0, max: 20, unit: 'mA', sMin: 0, sMax: 21.5 };
+      if (val === '1-5') return { min: 1, max: 5, unit: 'V', sMin: 0.5, sMax: 5.5 };
+      if (val === '0-10') return { min: 0, max: 10, unit: 'V', sMin: 0, sMax: 10.5 };
+      return { min: 4, max: 20, unit: 'mA', sMin: 3.5, sMax: 21.5 };
+    }
+
+    function updateNamurBadge(sig, bounds) {
+      const badge = document.getElementById('sc-namur-badge');
+      if (bounds.unit !== 'mA' || bounds.min !== 4) {
+        badge.textContent = bounds.min + '–' + bounds.max + ' ' + bounds.unit;
+        badge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-500/10 text-slate-600 dark:text-slate-300 border border-slate-500/20';
+        return;
+      }
+      if (sig <= 3.6) {
+        badge.textContent = 'NAMUR Low Fault (≤3.6 mA)';
+        badge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20';
+      } else if (sig < 4.0) {
+        badge.textContent = 'Under-Range';
+        badge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20';
+      } else if (sig <= 20.0) {
+        badge.textContent = 'Normal Range';
+        badge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20';
+      } else if (sig < 21.0) {
+        badge.textContent = 'Over-Range';
+        badge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20';
+      } else {
+        badge.textContent = 'NAMUR High Fault (≥21 mA)';
+        badge.className = 'inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20';
+      }
+    }
+
+    function renderScalingOutputs(sig, pv, pct) {
+      const bounds = getSignalBounds();
+      const unit = document.getElementById('sc-unit').value.trim() || '';
+      document.getElementById('kpi-sig').textContent = sig.toFixed(2) + ' ' + bounds.unit;
+      document.getElementById('kpi-pv').textContent = pv.toFixed(2) + (unit ? ' ' + unit : '');
+      document.getElementById('kpi-pct').textContent = pct.toFixed(2) + ' %';
+      document.getElementById('sc-ma-slider').value = Math.min(bounds.sMax, Math.max(bounds.sMin, sig));
+      updateNamurBadge(sig, bounds);
+      renderCalTable();
+      updateScalingChart(sig, pv);
+    }
+
+    function calcFromSignal() {
+      const bounds = getSignalBounds();
+      const lrv = parseFloat(document.getElementById('sc-lrv').value) || 0;
+      const urv = parseFloat(document.getElementById('sc-urv').value) || 0;
+      const sig = parseFloat(document.getElementById('sc-ma').value);
+      if (isNaN(sig)) return;
+
+      const frac = (sig - bounds.min) / (bounds.max - bounds.min);
+      let pvFrac = frac;
+      if (scalingMode === 'sqrt') {
+        pvFrac = frac >= 0 ? Math.sqrt(frac) : -Math.sqrt(Math.abs(frac));
+      }
+      const pv = lrv + pvFrac * (urv - lrv);
+      const pct = pvFrac * 100;
+
+      document.getElementById('sc-pv').value = pv.toFixed(3);
+      document.getElementById('sc-pct').value = pct.toFixed(2);
+      renderScalingOutputs(sig, pv, pct);
+    }
+
+    function calcFromPV() {
+      const bounds = getSignalBounds();
+      const lrv = parseFloat(document.getElementById('sc-lrv').value) || 0;
+      const urv = parseFloat(document.getElementById('sc-urv').value) || 0;
+      const pv = parseFloat(document.getElementById('sc-pv').value);
+      if (isNaN(pv) || urv === lrv) return;
+
+      const pvFrac = (pv - lrv) / (urv - lrv);
+      const sigFrac = scalingMode === 'sqrt' ? (pvFrac >= 0 ? pvFrac * pvFrac : -(pvFrac * pvFrac)) : pvFrac;
+      const sig = bounds.min + sigFrac * (bounds.max - bounds.min);
+      const pct = pvFrac * 100;
+
+      document.getElementById('sc-ma').value = sig.toFixed(3);
+      document.getElementById('sc-pct').value = pct.toFixed(2);
+      renderScalingOutputs(sig, pv, pct);
+    }
+
+    function calcFromPct() {
+      const bounds = getSignalBounds();
+      const lrv = parseFloat(document.getElementById('sc-lrv').value) || 0;
+      const urv = parseFloat(document.getElementById('sc-urv').value) || 0;
+      const pct = parseFloat(document.getElementById('sc-pct').value);
+      if (isNaN(pct)) return;
+
+      const pvFrac = pct / 100;
+      const sigFrac = scalingMode === 'sqrt' ? (pvFrac >= 0 ? pvFrac * pvFrac : -(pvFrac * pvFrac)) : pvFrac;
+      const sig = bounds.min + sigFrac * (bounds.max - bounds.min);
+      const pv = lrv + pvFrac * (urv - lrv);
+
+      document.getElementById('sc-ma').value = sig.toFixed(3);
+      document.getElementById('sc-pv').value = pv.toFixed(3);
+      renderScalingOutputs(sig, pv, pct);
+    }
+
+    function renderCalTable() {
+      const bounds = getSignalBounds();
+      const lrv = parseFloat(document.getElementById('sc-lrv').value) || 0;
+      const urv = parseFloat(document.getElementById('sc-urv').value) || 0;
+      const unit = document.getElementById('sc-unit').value.trim();
+      const tbody = document.getElementById('cal-table-body');
+      const points = [0, 25, 50, 75, 100];
+      tbody.innerHTML = points.map(p => {
+        const f = p / 100;
+        const sig = bounds.min + f * (bounds.max - bounds.min);
+        const pvLin = lrv + f * (urv - lrv);
+        const pvSqrt = lrv + Math.sqrt(f) * (urv - lrv);
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+            <td class="py-2 pr-3 font-semibold">${p}%</td>
+            <td class="py-2 px-3 text-cyan-600 dark:text-cyan-400">${sig.toFixed(2)} ${bounds.unit}</td>
+            <td class="py-2 px-3">${pvLin.toFixed(2)} ${unit}</td>
+            <td class="py-2 pl-3 text-slate-500 dark:text-slate-400">${pvSqrt.toFixed(2)} ${unit}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateScalingChart(curSig, curPv) {
+      const bounds = getSignalBounds();
+      const lrv = parseFloat(document.getElementById('sc-lrv').value) || 0;
+      const urv = parseFloat(document.getElementById('sc-urv').value) || 0;
+      const isDark = document.documentElement.classList.contains('dark');
+      const gridColor = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.08)';
+      const textColor = isDark ? '#94a3b8' : '#475569';
+
+      const labels = [];
+      const linData = [];
+      const sqrtData = [];
+      for (let i = 0; i <= 20; i++) {
+        const f = i / 20;
+        const s = bounds.min + f * (bounds.max - bounds.min);
+        labels.push(s.toFixed(1));
+        linData.push(+(lrv + f * (urv - lrv)).toFixed(2));
+        sqrtData.push(+(lrv + Math.sqrt(f) * (urv - lrv)).toFixed(2));
+      }
+
+      const ctx = document.getElementById('scaling-chart').getContext('2d');
+      if (window.scalingChart) {
+        window.scalingChart.destroy();
+      }
+      window.scalingChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Linear PV',
+              data: linData,
+              borderColor: '#06b6d4',
+              backgroundColor: 'rgba(6,182,212,0.12)',
+              borderWidth: scalingMode === 'linear' ? 3 : 1.5,
+              borderDash: scalingMode === 'linear' ? [] : [5, 5],
+              tension: 0,
+              pointRadius: 0,
+            },
+            {
+              label: 'Square Root (Flow)',
+              data: sqrtData,
+              borderColor: '#10b981',
+              backgroundColor: 'rgba(16,185,129,0.10)',
+              borderWidth: scalingMode === 'sqrt' ? 3 : 1.5,
+              borderDash: scalingMode === 'sqrt' ? [] : [5, 5],
+              tension: 0.35,
+              pointRadius: 0,
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: textColor, boxWidth: 12, font: { size: 11 } } }
+          },
+          scales: {
+            x: { title: { display: true, text: 'Signal (' + bounds.unit + ')', color: textColor, font: { size: 11 } }, grid: { color: gridColor }, ticks: { color: textColor, maxTicksLimit: 9 } },
+            y: { title: { display: true, text: 'Process Value', color: textColor, font: { size: 11 } }, grid: { color: gridColor }, ticks: { color: textColor } }
+          }
+        }
+      });
+    }
+
+    document.getElementById('mode-linear').addEventListener('click', () => {
+      scalingMode = 'linear';
+      document.getElementById('mode-linear').className = 'px-2.5 py-1 rounded-md bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition-all';
+      document.getElementById('mode-sqrt').className = 'px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
+      document.getElementById('chart-mode-label').textContent = 'Linear Characteristic';
+      calcFromSignal();
+    });
+
+    document.getElementById('mode-sqrt').addEventListener('click', () => {
+      scalingMode = 'sqrt';
+      document.getElementById('mode-sqrt').className = 'px-2.5 py-1 rounded-md bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition-all';
+      document.getElementById('mode-linear').className = 'px-2.5 py-1 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all';
+      document.getElementById('chart-mode-label').textContent = 'Square Root (DP Flow)';
+      calcFromSignal();
+    });
+
+    document.getElementById('sc-sig-range').addEventListener('change', () => {
+      const b = getSignalBounds();
+      const slider = document.getElementById('sc-ma-slider');
+      slider.min = b.sMin;
+      slider.max = b.sMax;
+      slider.step = b.unit === 'V' ? 0.02 : 0.05;
+      document.getElementById('sc-ma-label').textContent = `Signal Input (${b.unit})`;
+      document.getElementById('sc-ma').value = ((b.min + b.max) / 2).toFixed(2);
+      calcFromSignal();
+    });
+
+    ['sc-lrv', 'sc-urv', 'sc-unit', 'sc-ma'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcFromSignal);
+    });
+    document.getElementById('sc-ma-slider').addEventListener('input', (e) => {
+      document.getElementById('sc-ma').value = e.target.value;
+      calcFromSignal();
+    });
+    document.getElementById('sc-pv').addEventListener('input', calcFromPV);
+    document.getElementById('sc-pct').addEventListener('input', calcFromPct);
+
+    document.querySelectorAll('.sc-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('sc-pct').value = btn.dataset.pct;
+        calcFromPct();
+      });
+    });
+
+    document.getElementById('btn-copy-cal').addEventListener('click', () => {
+      const bounds = getSignalBounds();
+      const lrv = parseFloat(document.getElementById('sc-lrv').value) || 0;
+      const urv = parseFloat(document.getElementById('sc-urv').value) || 0;
+      const unit = document.getElementById('sc-unit').value.trim();
+      const lines = [`Span%\tSignal(${bounds.unit})\tLinear(${unit})\tSqrt(${unit})`];
+      [0, 25, 50, 75, 100].forEach(p => {
+        const f = p / 100;
+        const sig = (bounds.min + f * (bounds.max - bounds.min)).toFixed(2);
+        const pvL = (lrv + f * (urv - lrv)).toFixed(2);
+        const pvS = (lrv + Math.sqrt(f) * (urv - lrv)).toFixed(2);
+        lines.push(`${p}%\t${sig}\t${pvL}\t${pvS}`);
+      });
+      copyText(lines.join('\n'));
+    });
+
+    // ---------- TAB 2: LOOP RESISTANCE ----------
+    function calcLoop() {
+      const vsup = parseFloat(document.getElementById('lp-vsup').value) || 0;
+      const vmin = parseFloat(document.getElementById('lp-vmin').value) || 0;
+      const rload = parseFloat(document.getElementById('lp-rload').value) || 0;
+      const rbar = parseFloat(document.getElementById('lp-rbar').value) || 0;
+      const rwire = parseFloat(document.getElementById('lp-rwire').value) || 0;
+      const imax = (parseFloat(document.getElementById('lp-imax').value) || 20) / 1000;
+
+      const rtotal = rload + rbar + rwire;
+      const rmax = (vsup - vmin) / imax;
+      const vtx = vsup - imax * rtotal;
+      const pass = rtotal <= rmax && vtx >= vmin;
+
+      document.getElementById('lp-rmax').textContent = rmax.toFixed(1) + ' Ω';
+      document.getElementById('lp-rtotal').textContent = rtotal.toFixed(1) + ' Ω';
+      document.getElementById('lp-vtx').textContent = vtx.toFixed(2) + ' V';
+
+      const hartEl = document.getElementById('lp-hart');
+      if (rtotal >= 250 && rtotal <= 1100 && pass) {
+        hartEl.textContent = 'Supported (≥ 250 Ω)';
+        hartEl.className = 'text-lg font-bold mt-1 text-emerald-600 dark:text-emerald-400';
+      } else if (rtotal < 250) {
+        hartEl.textContent = 'Add 250 Ω Resistor';
+        hartEl.className = 'text-lg font-bold mt-1 text-amber-600 dark:text-amber-400';
+      } else {
+        hartEl.textContent = 'Check Loop Limit';
+        hartEl.className = 'text-lg font-bold mt-1 text-rose-600 dark:text-rose-400';
+      }
+
+      const card = document.getElementById('lp-status-card');
+      const badge = document.getElementById('lp-badge');
+      const summary = document.getElementById('lp-summary');
+      if (pass) {
+        card.className = 'rounded-2xl border p-5 shadow-sm transition-colors bg-emerald-500/10 border-emerald-500/30';
+        badge.textContent = 'PASS';
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500 text-white';
+        summary.textContent = `Loop is healthy. Headroom remaining: ${(rmax - rtotal).toFixed(1)} Ω (${(vtx - vmin).toFixed(2)} V above transmitter minimum).`;
+      } else {
+        card.className = 'rounded-2xl border p-5 shadow-sm transition-colors bg-rose-500/10 border-rose-500/30';
+        badge.textContent = 'FAIL';
+        badge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500 text-white';
+        summary.textContent = `Insufficient voltage at transmitter! Reduce resistance by ${(rtotal - rmax).toFixed(1)} Ω or increase power supply voltage.`;
+      }
+    }
+    ['lp-vsup', 'lp-vmin', 'lp-rload', 'lp-rbar', 'lp-rwire', 'lp-imax'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcLoop);
+    });
+
+    // ---------- TAB 3: RTD & THERMOCOUPLE ----------
+    const CVD_A = 3.9083e-3;
+    const CVD_B = -5.775e-7;
+    const CVD_C = -4.183e-12;
+
+    function rtdTempToOhm(t, r0) {
+      if (t >= 0) return r0 * (1 + CVD_A * t + CVD_B * t * t);
+      return r0 * (1 + CVD_A * t + CVD_B * t * t + CVD_C * (t - 100) * t * t * t);
+    }
+
+    function rtdOhmToTemp(r, r0) {
+      let lo = -200, hi = 850;
+      for (let i = 0; i < 45; i++) {
+        const mid = (lo + hi) / 2;
+        if (rtdTempToOhm(mid, r0) < r) lo = mid;
+        else hi = mid;
+      }
+      return (lo + hi) / 2;
+    }
+
+    function updateRtdFromC() {
+      const r0 = parseFloat(document.getElementById('rtd-type').value);
+      const t = parseFloat(document.getElementById('rtd-c').value);
+      if (isNaN(t)) return;
+      const ohm = rtdTempToOhm(t, r0);
+      document.getElementById('rtd-ohm').value = ohm.toFixed(2);
+      document.getElementById('rtd-f').textContent = (t * 9 / 5 + 32).toFixed(2) + ' °F';
+      document.getElementById('rtd-sens').textContent = (r0 === 100 ? '0.385 Ω/°C' : '3.85 Ω/°C');
+    }
+
+    function updateRtdFromOhm() {
+      const r0 = parseFloat(document.getElementById('rtd-type').value);
+      const r = parseFloat(document.getElementById('rtd-ohm').value);
+      if (isNaN(r)) return;
+      const t = rtdOhmToTemp(r, r0);
+      document.getElementById('rtd-c').value = t.toFixed(2);
+      document.getElementById('rtd-f').textContent = (t * 9 / 5 + 32).toFixed(2) + ' °F';
+      document.getElementById('rtd-sens').textContent = (r0 === 100 ? '0.385 Ω/°C' : '3.85 Ω/°C');
+    }
+
+    document.getElementById('rtd-type').addEventListener('change', updateRtdFromC);
+    document.getElementById('rtd-c').addEventListener('input', updateRtdFromC);
+    document.getElementById('rtd-ohm').addEventListener('input', updateRtdFromOhm);
+
+    const TC_DATA = {
+      K: { sens: 0.0406, color: 'Green (+) / White (-)' },
+      J: { sens: 0.0528, color: 'Black (+) / White (-)' },
+      T: { sens: 0.0428, color: 'Brown (+) / White (-)' },
+      E: { sens: 0.0631, color: 'Violet (+) / White (-)' }
+    };
+
+    function updateTcFromTemp() {
+      const type = document.getElementById('tc-type').value;
+      const t = parseFloat(document.getElementById('tc-c').value);
+      const cjc = parseFloat(document.getElementById('tc-cjc').value) || 0;
+      if (isNaN(t)) return;
+      const info = TC_DATA[type];
+      const refMv = t * info.sens;
+      const measMv = (t - cjc) * info.sens;
+      document.getElementById('tc-mv').value = measMv.toFixed(2);
+      document.getElementById('tc-ref-mv').textContent = refMv.toFixed(2) + ' mV';
+      document.getElementById('tc-color').textContent = info.color;
+    }
+
+    function updateTcFromMv() {
+      const type = document.getElementById('tc-type').value;
+      const mv = parseFloat(document.getElementById('tc-mv').value);
+      const cjc = parseFloat(document.getElementById('tc-cjc').value) || 0;
+      if (isNaN(mv)) return;
+      const info = TC_DATA[type];
+      const t = mv / info.sens + cjc;
+      document.getElementById('tc-c').value = t.toFixed(1);
+      document.getElementById('tc-ref-mv').textContent = (t * info.sens).toFixed(2) + ' mV';
+      document.getElementById('tc-color').textContent = info.color;
+    }
+
+    document.getElementById('tc-type').addEventListener('change', updateTcFromTemp);
+    document.getElementById('tc-c').addEventListener('input', updateTcFromTemp);
+    document.getElementById('tc-cjc').addEventListener('input', updateTcFromTemp);
+    document.getElementById('tc-mv').addEventListener('input', updateTcFromMv);
+
+    // ---------- TAB 4: DP LEVEL ----------
+    function calcDpLevel() {
+      const isWet = document.getElementById('lvl-leg').value === 'wet';
+      document.getElementById('lvl-sgw').disabled = !isWet;
+      document.getElementById('lvl-hw').disabled = !isWet;
+
+      const sgp = parseFloat(document.getElementById('lvl-sgp').value) || 0;
+      const sgw = parseFloat(document.getElementById('lvl-sgw').value) || 0;
+      const hmin = parseFloat(document.getElementById('lvl-hmin').value) || 0;
+      const spanH = parseFloat(document.getElementById('lvl-span').value) || 0;
+      const hw = parseFloat(document.getElementById('lvl-hw').value) || 0;
+      const unit = document.getElementById('lvl-unit').value;
+
+      let lrvMm = hmin * sgp;
+      let urvMm = (hmin + spanH) * sgp;
+      if (isWet) {
+        lrvMm = hmin * sgp - hw * sgw;
+        urvMm = (hmin + spanH) * sgp - hw * sgw;
+      }
+      const spanMm = urvMm - lrvMm;
+
+      let factor = 1;
+      if (unit === 'mbar') factor = 0.0980665;
+      else if (unit === 'kPa') factor = 0.00980665;
+      else if (unit === 'inH2O') factor = 0.0393701;
+
+      document.getElementById('lvl-lrv').textContent = (lrvMm * factor).toFixed(2) + ' ' + unit;
+      document.getElementById('lvl-urv').textContent = (urvMm * factor).toFixed(2) + ' ' + unit;
+      document.getElementById('lvl-dp-span').textContent = (spanMm * factor).toFixed(2) + ' ' + unit;
+
+      const note = document.getElementById('lvl-note');
+      if (isWet) {
+        note.textContent = `Wet-leg setup produces ${lrvMm < 0 ? 'zero suppression (negative LRV)' : 'zero elevation'}. Connect HP to bottom tap and LP to the wet-leg seal pot.`;
+      } else {
+        note.textContent = 'For a dry-leg / open-tank setup, LRV = H_min × SG_p and URV = (H_min + ΔH) × SG_p. Connect the High-Pressure (HP) port to the bottom tap.';
+      }
+    }
+    ['lvl-leg', 'lvl-sgp', 'lvl-sgw', 'lvl-hmin', 'lvl-span', 'lvl-hw', 'lvl-unit'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcDpLevel);
+    });
+
+    // ---------- TAB 5: UNIT CONVERTER ----------
+    const UNITS = {
+      pressure: {
+        bar: 1,
+        psi: 14.50377,
+        kPa: 100,
+        MPa: 0.1,
+        mbar: 1000,
+        'kg/cm²': 1.019716,
+        mmH2O: 10197.16,
+        inH2O: 401.463,
+        atm: 0.986923
+      },
+      flow: {
+        'm³/h': 1,
+        'L/min': 16.66667,
+        'L/s': 0.277778,
+        'GPM (US)': 4.402868,
+        'CFM': 0.588578
+      },
+      temp: {
+        '°C': 'C',
+        '°F': 'F',
+        'K': 'K'
+      }
+    };
+
+    function populateUnitDropdown() {
+      const cat = document.getElementById('uc-cat').value;
+      const fromSel = document.getElementById('uc-from');
+      const keys = Object.keys(UNITS[cat]);
+      fromSel.innerHTML = keys.map(k => `<option value="${k}">${k}</option>`).join('');
+      convertUnits();
+    }
+
+    function convertUnits() {
+      const cat = document.getElementById('uc-cat').value;
+      const from = document.getElementById('uc-from').value;
+      const val = parseFloat(document.getElementById('uc-val').value);
+      const resDiv = document.getElementById('uc-results');
+      if (isNaN(val)) { resDiv.innerHTML = ''; return; }
+
+      const keys = Object.keys(UNITS[cat]);
+      let html = '';
+      if (cat === 'temp') {
+        let c = val;
+        if (from === '°F') c = (val - 32) * 5 / 9;
+        else if (from === 'K') c = val - 273.15;
+        const map = { '°C': c, '°F': c * 9 / 5 + 32, 'K': c + 273.15 };
+        html = keys.map(k => `
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950 p-3 border border-slate-200/70 dark:border-slate-800">
+            <div class="text-xs text-slate-500 dark:text-slate-400">${k}</div>
+            <div class="mono-num text-base font-bold mt-0.5">${map[k].toFixed(2)}</div>
+          </div>
+        `).join('');
+      } else {
+        const base = val / UNITS[cat][from];
+        html = keys.map(k => `
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-950 p-3 border border-slate-200/70 dark:border-slate-800">
+            <div class="text-xs text-slate-500 dark:text-slate-400">${k}</div>
+            <div class="mono-num text-base font-bold mt-0.5">${(base * UNITS[cat][k]).toPrecision(5).replace(/\.?0+$/, '')}</div>
+          </div>
+        `).join('');
+      }
+      resDiv.innerHTML = html;
+    }
+
+    document.getElementById('uc-cat').addEventListener('change', populateUnitDropdown);
+    document.getElementById('uc-from').addEventListener('change', convertUnits);
+    document.getElementById('uc-val').addEventListener('input', convertUnits);
+
+    // ---------- RESET ----------
+    document.getElementById('btn-reset-all').addEventListener('click', () => {
+      if (currentTab === 'scaling') {
+        document.getElementById('sc-lrv').value = 0;
+        document.getElementById('sc-urv').value = 100;
+        document.getElementById('sc-unit').value = 'bar';
+        document.getElementById('sc-sig-range').value = '4-20';
+        document.getElementById('sc-ma').value = 12;
+        calcFromSignal();
+      } else if (currentTab === 'loop') {
+        document.getElementById('lp-vsup').value = 24;
+        document.getElementById('lp-vmin').value = 10.5;
+        document.getElementById('lp-rload').value = 250;
+        document.getElementById('lp-rbar').value = 0;
+        document.getElementById('lp-rwire').value = 18;
+        calcLoop();
+      } else if (currentTab === 'temp') {
+        document.getElementById('rtd-c').value = 100;
+        updateRtdFromC();
+        document.getElementById('tc-c').value = 250;
+        document.getElementById('tc-cjc').value = 25;
+        updateTcFromTemp();
+      } else if (currentTab === 'level') {
+        document.getElementById('lvl-leg').value = 'dry';
+        document.getElementById('lvl-sgp').value = 1.0;
+        document.getElementById('lvl-hmin').value = 0;
+        document.getElementById('lvl-span').value = 2500;
+        calcDpLevel();
+      } else if (currentTab === 'units') {
+        document.getElementById('uc-val').value = 1;
+        convertUnits();
+      }
+      showToast('Calculator reset');
+    });
+
+    // ---------- INIT ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      calcFromSignal();
+      calcLoop();
+      updateRtdFromC();
+      updateTcFromTemp();
+      calcDpLevel();
+      populateUnitDropdown();
+    });
+  </script>
+</body>
+</html>
+```
