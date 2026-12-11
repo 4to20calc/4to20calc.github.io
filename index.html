@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -1209,6 +1209,22 @@
       calcDpLevel();
       populateUnitDropdown();
     });
+<section class="tool">
+    <h2>Instrumentation Guides &amp; Best Practices</h2>
+    <details>
+        <summary>Loop Calibration Protocol</summary>
+        <p class="note">Verify loop power and HART resistance (250Ω) before injecting test signals. Document 0%, 25%, 50%, 75%, and 100% points.</p>
+    </details>
+    <details>
+        <summary>DP Transmitter Wet Leg vs. Dry Leg</summary>
+        <p class="note">Wet leg elevation correction prevents hydrostatic head error in steam/liquid applications. Ensure manifold valves are sequence-operated.</p>
+    </details>
+    <details>
+        <summary>RTD 3-Wire vs. 4-Wire Lead Compensation</summary>
+        <p class="note">3-wire circuits cancel lead resistance by balancing bridge legs; 4-wire configurations eliminate lead error entirely in precision lab work.</p>
+    </details>
+</section>
+
   </script>
 </body>
 </html>
