@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>4to20Calc – Instrumentation Calculators with Ad Slots</title>
+<meta name="claude:search" content="Model of a free instrumentation calculator website with 11 working tools: 4-20 mA converters, pressure, temperature and flow unit converters, Ohm's law, PT100 RTD, PLC scaling, loop voltage, tank volume and voltage divider. Includes 12 short learning guides with simple diagrams on process variables, temperature, flow, pressure, level, boilers and PID control. Shows where Google AdSense ad slots would sit.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--text:#14181f;--muted:#5f6b7a;--line:#e2e6ec;--accent:#0b63e5;--accent2:#e8f0fe;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1318;--card:#181e26;--text:#eef1f5;--muted:#9aa6b5;--line:#2b333e;--accent:#5b9dff;--accent2:#1b2a44;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1318;--card:#181e26;--text:#eef1f5;--muted:#9aa6b5;--line:#2b333e;--accent:#5b9dff;--accent2:#1b2a44;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:1.2rem}.logo span{color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;font-size:.9rem;margin-left:14px}
+h1{font-size:1.7rem;line-height:1.2;margin:22px 0 6px}
+h2{font-size:1.1rem;margin:0 0 10px}
+.sub,.note{color:var(--muted);margin:0}.note{font-size:.88rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+label{display:block;font-size:.8rem;color:var(--muted);margin:8px 0 4px}
+input,select{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res{margin-top:12px;padding:12px;border-radius:10px;background:var(--accent2);font-size:1rem}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tool{font:inherit;text-align:left;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;font-size:.9rem}
+.tool.on{border-color:var(--accent);background:var(--accent2)}
+.ad{margin:14px 0;border:1px dashed var(--muted);border-radius:10px;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem;text-align:center;padding:8px}
+.ad small{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em}
+footer{border-top:1px solid var(--line);margin-top:26px;padding:16px 0 24px;font-size:.85rem;color:var(--muted);text-align:center}
+footer a{color:var(--muted);margin:0 8px}
+details{border-top:1px solid var(--line);padding:10px 0}details:first-of-type{border-top:0}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0}
+.fig{display:block;width:100%;max-width:340px;margin:10px auto 0;color:var(--text)}
+.fig *{stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fig text{fill:currentColor;stroke:none;font:11px system-ui,sans-serif}
+.fig .a{stroke:var(--accent)}
+.fig .s{fill:var(--accent2)}
+@media(max-width:380px){.g,.tools{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo">4to20<span>Calc</span></div><div><a href="#tools">Tools</a><a href="#panel">Calculator</a><a href="#learn">Learn</a></div></nav>
+
+<div class="ad"><small>Advertisement</small>Top banner (728×90 or responsive)</div>
+
+<h1>Free calculators for instrumentation engineers</h1>
+<p class="sub">11 calculators and 12 learning guides for technicians and engineers. No sign-up needed.</p>
+
+<h2 id="tools" style="margin-top:18px">All tools</h2>
+<div class="tools" id="grid"></div>
+
+<div class="card" id="panel"></div>
+
+<div class="ad"><small>Advertisement</small>In-content ad (responsive)</div>
+
+<div class="card"><h2 id="aT"></h2><p class="note" id="aB"></p></div>
+
+<div class="card" id="learn"><h2>Learn instrumentation</h2><p class="note" style="margin-bottom:8px">Short guides from basics to control. Tap a topic to open it.</p>
+<details><summary>1. What are process variables?</summary><svg class='fig' viewBox='0 0 340 100' role='img' aria-label='Control loop: sensor, transmitter, controller, valve'><rect x='4' y='25' width='64' height='34' rx='6'/><rect x='91' y='25' width='64' height='34' rx='6'/><rect x='178' y='25' width='64' height='34' rx='6'/><rect x='265' y='25' width='64' height='34' rx='6'/><path class='a' d='M68 42h23m-5-3 5 3-5 3M155 42h23m-5-3 5 3-5 3M242 42h23m-5-3 5 3-5 3'/><text x='36' y='46' text-anchor='middle'>Sensor</text><text x='123' y='46' text-anchor='middle'>Transmitter</text><text x='210' y='46' text-anchor='middle'>Controller</text><text x='297' y='46' text-anchor='middle'>Valve</text><text x='170' y='88' text-anchor='middle'>Measure, convert, compare, act</text></svg><p class="note">Process variables are the physical quantities a plant measures and controls, mainly temperature, pressure, flow and level. A sensor detects the value, a transmitter turns it into a standard signal such as 4–20 mA, a controller compares it with the setpoint, and a final control element, usually a valve, corrects it. This measure, compare, act cycle is called a control loop.</p></details>
+<details><summary>2. Temperature measurement</summary><svg class='fig' viewBox='0 0 340 120' role='img' aria-label='Thermocouple and RTD temperature sensors'><path d='M10 32h100M10 48h100'/><circle class='s' cx='112' cy='40' r='6'/><text x='128' y='36'>Thermocouple: two metals,</text><text x='128' y='48'>tiny voltage at the tip</text><rect x='10' y='85' width='120' height='26' rx='13'/><path class='a' d='M30 98l8-9 8 18 8-18 8 18 8-18 8 18 8-18 8 18'/><text x='145' y='102'>RTD: resistance rises with heat</text></svg><p class="note">Thermocouples use two different metals that produce a small voltage when heated. They are rugged and handle high temperatures. RTDs such as the PT100 change resistance with temperature and are more accurate and stable, up to about 600 °C. Thermistors suit small ranges, and infrared sensors measure without touching the surface.</p></details>
+<details><summary>3. Flow measurement</summary><svg class='fig' viewBox='0 0 340 140' role='img' aria-label='Orifice plate with differential pressure transmitter'><path d='M10 60h320M10 110h320'/><path class='a' d='M170 60v20M170 90v20'/><path d='M155 60V37M185 60V37'/><rect x='128' y='15' width='84' height='22' rx='4'/><text x='170' y='30' text-anchor='middle'>DP transmitter</text><text x='20' y='88'>Flow →</text><text x='205' y='130'>Orifice plate</text></svg><p class="note">Differential pressure meters, such as orifice plates and venturis, measure the pressure drop across a restriction, and flow is proportional to the square root of that drop. Magnetic flowmeters suit conductive liquids, vortex meters suit steam and gas, Coriolis meters measure mass flow very accurately, and ultrasonic meters can clamp onto a pipe. Choose by fluid type, accuracy and cost.</p></details>
+<details><summary>4. Pressure measurement</summary><svg class='fig' viewBox='0 0 340 145' role='img' aria-label='Bourdon pressure gauge and pressure transmitter'><circle cx='90' cy='70' r='48'/><path d='M56 104l6-6M42 70h8M56 36l6 6M90 22v8M124 36l-6 6M138 70h-8M124 104l-6-6'/><path class='a' d='M90 70l15-26'/><circle class='s' cx='90' cy='70' r='4'/><text x='90' y='138' text-anchor='middle'>Bourdon gauge</text><rect x='210' y='40' width='80' height='46' rx='6'/><text x='250' y='60' text-anchor='middle'>Pressure</text><text x='250' y='74' text-anchor='middle'>transmitter</text><path d='M250 86v26M290 63h40'/><text x='296' y='57'>4–20 mA</text></svg><p class="note">Gauge pressure is measured against the atmosphere, absolute pressure against a perfect vacuum, and differential pressure is the difference between two points. Bourdon tube gauges give a local reading, while capacitive and strain gauge transmitters send a 4–20 mA signal to the control room.</p></details>
+<details><summary>5. Level measurement</summary><svg class='fig' viewBox='0 0 340 140' role='img' aria-label='Tank level measured with a differential pressure transmitter'><rect class='s' x='40' y='60' width='90' height='60'/><rect x='40' y='10' width='90' height='110'/><path d='M130 20h85v75M130 112h50'/><rect x='180' y='95' width='70' height='34' rx='5'/><text x='215' y='116' text-anchor='middle'>DP</text><text x='85' y='94' text-anchor='middle'>Liquid</text><text x='225' y='60'>Pressure ∝ level</text></svg><p class="note">A differential pressure transmitter measures level from the weight of the liquid column (P = ρ × g × h). Ultrasonic and radar transmitters measure the distance to the surface from above, and radar copes better with vapour and dust. Float switches, capacitance probes and guided wave radar are other common choices.</p></details>
+<details><summary>6. Boilers</summary><svg class='fig' viewBox='0 0 340 150' role='img' aria-label='Simple boiler with drum, furnace, feedwater and steam'><rect x='90' y='15' width='130' height='36' rx='18'/><rect x='90' y='60' width='130' height='62' rx='6'/><path d='M120 51v30M190 51v30'/><path class='a' d='M155 122q-9-16 0-28 4 9 10 4 9 12-10 24z'/><path d='M20 35h70M220 33h80M20 105h70'/><text x='155' y='37' text-anchor='middle'>Drum</text><text x='155' y='72' text-anchor='middle'>Furnace</text><text x='20' y='28'>Feedwater</text><text x='250' y='26'>Steam</text><text x='20' y='98'>Fuel + air</text><text x='170' y='142' text-anchor='middle'>Measure level, pressure, temp, flow</text></svg><p class="note">A boiler heats water to make steam. The key measurements are drum level, steam pressure, steam temperature, feedwater flow, furnace pressure and oxygen in the flue gas. Safety trips protect against low water level, high pressure and flame failure. Many boilers use three-element drum level control, which combines drum level, steam flow and feedwater flow.</p></details>
+<details><summary>7. Temperature control</summary><svg class='fig' viewBox='0 0 340 150' role='img' aria-label='Temperature control loop on a heated vessel'><rect x='20' y='30' width='80' height='70' rx='6'/><circle cx='150' cy='45' r='14'/><circle cx='220' cy='45' r='14'/><path d='M100 50l36-5M164 45h42'/><path class='a' stroke-dasharray='4 3' d='M220 59v43'/><path d='M205 102l30 16v-16l-30 16z'/><path d='M60 100v10h145M235 110h70'/><text x='150' y='49' text-anchor='middle'>TT</text><text x='220' y='49' text-anchor='middle'>TC</text><text x='60' y='70' text-anchor='middle'>Vessel</text><text x='250' y='104'>Steam</text><text x='20' y='142'>TT senses, TC decides, valve heats</text></svg><p class="note">The controller compares measured temperature with the setpoint and adjusts the heat source, such as a steam valve or an electric heater. Simple systems use on/off control, while PID gives steadier results. Temperature loops are slow because of thermal lag, so tuning needs patience.</p></details>
+<details><summary>8. Pressure control</summary><svg class='fig' viewBox='0 0 340 150' role='img' aria-label='Pressure control loop on a vessel'><rect x='20' y='30' width='80' height='70' rx='6'/><circle cx='150' cy='45' r='14'/><circle cx='220' cy='45' r='14'/><path d='M100 50l36-5M164 45h42M100 90h105M235 90h70'/><path class='a' stroke-dasharray='4 3' d='M220 59v23'/><path d='M205 82l30 16v-16l-30 16z'/><text x='150' y='49' text-anchor='middle'>PT</text><text x='220' y='49' text-anchor='middle'>PC</text><text x='60' y='70' text-anchor='middle'>Vessel</text><text x='255' y='84'>Gas out</text><text x='20' y='142'>PT senses, PC decides, valve releases</text></svg><p class="note">The controller holds pressure by moving a valve or changing pump or compressor speed. Pressure loops, especially in gas systems, respond quickly. A relief valve works separately from the control system as the last line of protection.</p></details>
+<details><summary>9. Flow and level control</summary><svg class='fig' viewBox='0 0 340 130' role='img' aria-label='Flow control loop with transmitter, controller and valve'><path d='M10 95h225M265 95h65'/><path d='M235 85l30 20v-20l-30 20z'/><circle cx='80' cy='40' r='14'/><circle cx='170' cy='40' r='14'/><path d='M80 54v41M94 40h62'/><path class='a' stroke-dasharray='4 3' d='M184 40h66v45'/><text x='80' y='44' text-anchor='middle'>FT</text><text x='170' y='44' text-anchor='middle'>FC</text><text x='10' y='88'>Flow →</text><text x='10' y='122'>Level loops use LT and LC the same way</text></svg><p class="note">Flow loops are fast and usually use a PI controller with a control valve or variable speed pump. Level loops are different: a tank acts as a buffer, so many are tuned gently to smooth out changes in flow instead of reacting to every small movement.</p></details>
+<details><summary>10. PID control basics</summary><svg class='fig' viewBox='0 0 340 130' role='img' aria-label='Process value rising to the setpoint with a small overshoot'><path d='M30 10v100h290'/><path stroke-dasharray='5 4' d='M30 45h290'/><path class='a' d='M30 110C70 110 80 15 120 30S170 52 200 44 260 45 320 45'/><text x='272' y='38'>Setpoint</text><text x='126' y='24'>PV</text><text x='275' y='125'>Time →</text></svg><p class="note">P (proportional) reacts to the size of the current error. I (integral) removes the leftover error over time. D (derivative) reacts to how fast the error is changing. Most loops work well with PI, and D is added only where needed, such as slow temperature loops.</p></details>
+<details><summary>11. Control valves and actuators</summary><svg class='fig' viewBox='0 0 340 145' role='img' aria-label='Control valve with actuator and I/P converter'><path d='M20 100h90M170 100h150'/><path d='M110 90l60 20v-20l-60 20z'/><path d='M140 100V58'/><path d='M105 58q35-40 70 0z'/><rect x='240' y='22' width='50' height='32' rx='5'/><text x='265' y='42' text-anchor='middle'>I/P</text><path class='a' d='M175 58h30V38h35'/><text x='240' y='16'>4–20 mA</text><text x='180' y='80'>3–15 psi air</text><text x='140' y='135' text-anchor='middle'>Control valve</text></svg><p class="note">A control valve changes the flow by moving a plug inside the valve. An I/P converter turns the 4–20 mA signal into 3–15 psi air to move the actuator, and a positioner keeps the position accurate. Choose air-to-open or air-to-close so the valve moves to the safe position if air or power is lost.</p></details>
+<details><summary>12. Calibration basics</summary><svg class='fig' viewBox='0 0 340 100' role='img' aria-label='Calibration setup: pump, reference gauge, transmitter and mA meter'><rect x='4' y='25' width='64' height='34' rx='6'/><rect x='91' y='25' width='64' height='34' rx='6'/><rect x='178' y='25' width='64' height='34' rx='6'/><rect x='265' y='25' width='64' height='34' rx='6'/><path class='a' d='M68 42h23m-5-3 5 3-5 3M155 42h23m-5-3 5 3-5 3M242 42h23m-5-3 5 3-5 3'/><text x='36' y='46' text-anchor='middle'>Hand pump</text><text x='123' y='46' text-anchor='middle'>Reference</text><text x='210' y='46' text-anchor='middle'>Transmitter</text><text x='297' y='46' text-anchor='middle'>mA meter</text><text x='170' y='88' text-anchor='middle'>Check 0, 25, 50, 75, 100%</text></svg><p class="note">Calibration compares an instrument with a more accurate reference. Check at 0, 25, 50, 75 and 100% of the range, then adjust zero and span if the readings are off. Record the results before and after, so you can see how much the instrument drifts over time.</p></details>
+</div>
+
+<div class="ad"><small>Advertisement</small>Bottom ad (responsive)</div>
+
+<footer><a href="#">About</a><a href="#">Contact</a><a href="#">Privacy Policy</a><div style="margin-top:8px">© 2026 4to20Calc</div></footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);};
+var r=function(x){return isFinite(x)?String(Math.round(x*10000)/10000):"—";};
+var f=function(k){return[function(x){return x*k;},function(x){return x/k;}];};
+var T=[
+{n:"4–20 mA to Value",fl:[["Range low",0],["Range high",100],["Current (mA)",12]],
+ c:function(a){return[["Process value",r(a[0]+(a[2]-4)/16*(a[1]-a[0]))],["Percent of span",r((a[2]-4)/16*100)+"%"]];},
+ a:"A 4–20 mA loop sends a sensor reading over two wires. 4 mA is the bottom of the range and 20 mA the top, so a broken wire (0 mA) is easy to spot."},
+{n:"Value to 4–20 mA",fl:[["Range low",0],["Range high",100],["Process value",50]],
+ c:function(a){var p=(a[2]-a[0])/(a[1]-a[0]);return[["Current",r(4+p*16)+" mA"],["Percent of span",r(p*100)+"%"]];},
+ a:"Use this to find the mA a transmitter should output for a known pressure, temperature or level. Useful when checking a loop during calibration."},
+{n:"Pressure Units",u:{Pa:f(1),kPa:f(1e3),MPa:f(1e6),bar:f(1e5),mbar:f(100),psi:f(6894.757),mmHg:f(133.322),inH2O:f(249.089),atm:f(101325),"kg/cm²":f(98066.5)},d:["bar","psi"],
+ a:"Pressure is shown in many units across plants and datasheets. This tool converts between the most common ones, from Pa and bar to psi and inH2O."},
+{n:"Temperature Units",u:{"°C":[function(x){return x;},function(x){return x;}],"°F":[function(x){return(x-32)/1.8;},function(x){return x*1.8+32;}],K:[function(x){return x-273.15;},function(x){return x+273.15;}]},d:["°C","°F"],
+ a:"Convert between Celsius, Fahrenheit and Kelvin. Kelvin is used in scientific work, while °C and °F are common on process instruments."},
+{n:"Flow Units",u:{"L/min":f(1),"L/s":f(60),"m³/h":f(1000/60),"m³/min":f(1000),"GPM (US)":f(3.78541),CFM:f(28.3168)},d:["m³/h","L/min"],
+ a:"Flow meters and pumps list capacity in different units. Convert volumetric flow between litres, cubic metres, US gallons and cubic feet."},
+{n:"Ohm’s Law",fl:[["Voltage (V)",24],["Resistance (Ω)",250]],
+ c:function(a){var i=a[0]/a[1];return[["Current",r(i*1000)+" mA"],["Power",r(a[0]*i)+" W"]];},
+ a:"Ohm’s law says V = I × R. Enter voltage and resistance to get the current and the power the resistor must handle."},
+{n:"PT100 RTD Resistance",fl:[["Temperature (°C)",100]],
+ c:function(a){var t=a[0],R=100*(1+3.9083e-3*t-5.775e-7*t*t);if(t<0)R+=100*(-4.183e-12)*(t-100)*t*t*t;return[["Resistance",r(R)+" Ω"]];},
+ a:"A PT100 sensor reads 100 Ω at 0 °C and rises with temperature. This uses the standard IEC 60751 equation, valid from −200 °C to 850 °C."},
+{n:"Linear Scaling (PLC)",fl:[["Input value",12],["Input low",4],["Input high",20],["Output low",0],["Output high",100]],
+ c:function(a){return[["Scaled value",r(a[3]+(a[0]-a[1])/(a[2]-a[1])*(a[4]-a[3]))]];},
+ a:"PLCs scale a raw input, such as 4–20 mA or 0–27648 counts, into engineering units. This is the same straight-line formula a scaling block uses."},
+{n:"Loop Voltage Drop",fl:[["Current (mA)",20],["Resistor (Ω)",250]],
+ c:function(a){return[["Voltage across resistor",r(a[0]/1000*a[1])+" V"]];},
+ a:"A 250 Ω resistor turns 4–20 mA into 1–5 V, which many input cards read. Enter the current and resistor to see the voltage."},
+{n:"Tank Volume (cylinder)",fl:[["Diameter (m)",2],["Height (m)",3],["Liquid level (m)",1.5]],
+ c:function(a){var A=Math.PI*a[0]*a[0]/4;return[["Total volume",r(A*a[1]*1000)+" L"],["Liquid volume",r(A*a[2]*1000)+" L"],["Filled",r(a[2]/a[1]*100)+"%"]];},
+ a:"Level transmitters report height, but operators want volume. For an upright cylinder, volume equals base area times liquid height."},
+{n:"Voltage Divider",fl:[["Input voltage (V)",12],["R1 (Ω)",10000],["R2 (Ω)",10000]],
+ c:function(a){return[["Output voltage",r(a[0]*a[2]/(a[1]+a[2]))+" V"]];},
+ a:"Two resistors in series divide a voltage. The output is taken across R2: Vout = Vin × R2 ÷ (R1 + R2)."}
+];
+var cur=0,grid=$("grid"),panel=$("panel");
+T.forEach(function(t,i){var b=document.createElement("button");b.className="tool";b.type="button";b.textContent=t.n;b.onclick=function(){cur=i;draw();panel.scrollIntoView();};grid.appendChild(b);});
+function draw(){
+  var t=T[cur],h="<h2>"+t.n+"</h2>";
+  if(t.u){
+    var o=Object.keys(t.u).map(function(k){return"<option>"+k+"</option>";}).join("");
+    h+='<label for="v">Value</label><input id="v" type="number" value="1" step="any"><div class="g"><div><label for="fr">From</label><select id="fr">'+o+'</select></div><div><label for="to">To</label><select id="to">'+o+'</select></div></div>';
+  }else{
+    h+='<div class="g">'+t.fl.map(function(x,i){return'<div><label for="f'+i+'">'+x[0]+'</label><input id="f'+i+'" type="number" step="any" value="'+x[1]+'"></div>';}).join("")+"</div>";
+  }
+  h+='<div class="res" id="out"></div>';
+  panel.innerHTML=h;
+  if(t.u){$("fr").value=t.d[0];$("to").value=t.d[1];}
+  $("aT").textContent="About: "+t.n;$("aB").textContent=t.a;
+  Array.prototype.forEach.call(grid.children,function(b,i){b.className="tool"+(i===cur?" on":"");});
+  calc();
+}
+function calc(){
+  var t=T[cur],res;
+  if(t.u){
+    var v=parseFloat($("v").value),a=t.u[$("fr").value],b=t.u[$("to").value];
+    res=isNaN(v)?null:[[$("to").value,r(b[1](a[0](v)))]];
+  }else{
+    var vals=t.fl.map(function(x,i){return parseFloat($("f"+i).value);});
+    res=vals.some(isNaN)?null:t.c(vals);
+  }
+  $("out").innerHTML=res?res.map(function(x){return"<div>"+x[0]+": <b>"+x[1]+"</b></div>";}).join(""):"Enter valid numbers";
+}
+panel.addEventListener("input",calc);panel.addEventListener("change",calc);
+draw();
+})();
+</script>
+</body>
+</html>
